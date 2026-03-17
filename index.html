@@ -2,28 +2,54 @@
 <html>
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
     <style>
-        body { background: #1a1a1a; color: white; font-family: sans-serif; text-align: center; padding: 20px; }
-        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        body { background: #1a1a1a; color: white; font-family: sans-serif; text-align: center; padding: 15px; margin: 0; }
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        
         button { 
-            padding: 15px; border: none; border-radius: 10px; color: white; 
-            font-weight: bold; cursor: pointer; font-size: 14px;
+            padding: 12px 5px; border: none; border-radius: 8px; color: white; 
+            font-weight: bold; cursor: pointer; font-size: 13px;
+            transition: 0.3s;
         }
-        .btn-red { background: #e74c3c; }
-        .btn-green { background: #2ecc71; }
+
+        /* Admin Panel Reňkleri (Gök we Mämişi garyşyk) */
         .btn-blue { background: #3498db; }
         .btn-orange { background: #f39c12; }
+        
+        /* Ýörite düwmeler */
+        .btn-green { background: #2ecc71; width: 100%; grid-column: span 2; margin-top: 5px; } /* Agza boldum */
+        .btn-channel { background: #2980b9; width: 100%; grid-column: span 2; margin-bottom: 3px; } /* Kanallar */
+        
+        .section-title { font-size: 16px; margin: 15px 0 10px; color: #ecf0f1; border-bottom: 1px solid #333; padding-bottom: 5px; }
     </style>
 </head>
 <body>
-    <h3>🚀 Bunny VPN Control</h3>
+
+    <h3 style="color: #f1c40f;">🚀 Bunny VPN Control</h3>
+
+    <div class="section-title">📢 Kanallar & Agzalyk</div>
     <div class="grid">
-        <button class="btn-green" onclick="send('adm_15')">➕ Sponsor Goş</button>
-        <button class="btn-red" onclick="send('adm_16')">➖ Sponsor Aýyr</button>
-        <button class="btn-blue" onclick="send('adm_23')">📊 Statistika</button>
-        <button class="btn-orange" onclick="send('adm_26')">⚙️ Täze VPN Kod</button>
+        <button class="btn-channel">📢 Sponsor Kanal 1</button>
+        <button class="btn-channel">📢 Sponsor Kanal 2</button>
+        <button class="btn-green" onclick="send('check_sub')">✅ AGZA BOLDUM</button>
     </div>
+
+    <div class="section-title">⚙️ Admin Paneli</div>
+    <div class="grid">
+        <button class="btn-blue" onclick="send('adm_0')">📊 Analiz</button>
+        <button class="btn-orange" onclick="send('adm_1')">🛠 Restart</button>
+        <button class="btn-blue" onclick="send('adm_23')">📈 Stat</button>
+        <button class="btn-orange" onclick="send('adm_26')">⚙️ VPN Kod</button>
+        <button class="btn-blue" onclick="send('adm_15')">➕ Sponsor Goş</button>
+        <button class="btn-orange" onclick="send('adm_16')">➖ Sponsor Aýyr</button>
+        <button class="btn-blue" onclick="send('adm_22')">📢 Rassylka</button>
+        <button class="btn-orange" onclick="send('adm_35')">🛠 Bakym</button>
+        <button class="btn-blue" onclick="send('adm_12')">👤 Admin Goş</button>
+        <button class="btn-orange" onclick="send('adm_13')">🗑 Admin Sil</button>
+    </div>
+
     <script>
         let tg = window.Telegram.WebApp;
         tg.expand();
