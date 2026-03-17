@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        body { background: #1a1a1a; color: white; font-family: sans-serif; text-align: center; padding: 20px; }
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        button { 
+            padding: 15px; border: none; border-radius: 10px; color: white; 
+            font-weight: bold; cursor: pointer; font-size: 14px;
+        }
+        .btn-red { background: #e74c3c; }
+        .btn-green { background: #2ecc71; }
+        .btn-blue { background: #3498db; }
+        .btn-orange { background: #f39c12; }
+    </style>
+</head>
+<body>
+    <h3>🚀 Bunny VPN Control</h3>
+    <div class="grid">
+        <button class="btn-green" onclick="send('adm_15')">➕ Sponsor Goş</button>
+        <button class="btn-red" onclick="send('adm_16')">➖ Sponsor Aýyr</button>
+        <button class="btn-blue" onclick="send('adm_23')">📊 Statistika</button>
+        <button class="btn-orange" onclick="send('adm_26')">⚙️ Täze VPN Kod</button>
+    </div>
+    <script>
+        let tg = window.Telegram.WebApp;
+        tg.expand();
+        function send(data) {
+            tg.sendData(data);
+            tg.close();
+        }
+    </script>
+</body>
+</html>
